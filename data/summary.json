@@ -8,9 +8,9 @@
   "closed": 1,
   "win_pct": 0.0,
   "max_drawdown_inr": 3.20548615514997,
-  "gaps": 2,
+  "gaps": 3,
   "position": null,
   "halt": false,
-  "last_observation": "2026-12-27T01:03:09+05:30",
+  "last_observation": "2026-12-27T04:29:28+05:30",
   "stale_mark": false
 }
