@@ -1,16 +1,16 @@
 {
   "start_inr": 550,
   "cash_inr": 2.87577009775,
-  "equity_inr": 548.25055249465,
-  "net_inr": -1.74944750535,
+  "equity_inr": 550.1296305856,
+  "net_inr": 0.1296305856,
   "realized_inr": 0.0,
   "fees_inr": 0.54657765225,
   "closed": 0,
   "win_pct": null,
   "max_drawdown_inr": 1.7494475053499627,
-  "gaps": 0,
+  "gaps": 1,
   "position": "DOGEUSDT",
   "halt": false,
-  "last_observation": "2026-12-26T20:41:15+05:30",
+  "last_observation": "2026-12-26T20:54:30+05:30",
   "stale_mark": false
 }

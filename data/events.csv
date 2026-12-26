@@ -10,3 +10,4 @@ time,symbol,action,detail
 2026-12-26T20:41:15+05:30,LINKUSDT,SCAN,No technical signal | 
 2026-12-26T20:41:15+05:30,LTCUSDT,SCAN,No technical signal | 
 2026-12-26T20:41:15+05:30,DOGEUSDT,BUY_PAPER,Trend pullback
+2026-12-26T20:54:30+05:30,,GAP,Scheduled observation missed; no historical executions invented
