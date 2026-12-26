@@ -1,0 +1,33 @@
+{
+  "capital_inr": 550,
+  "inr_per_usdt": 90,
+  "fee_pct": 0.1,
+  "slippage_pct": 0.05,
+  "max_spread_pct": 0.15,
+  "risk_inr": 5,
+  "daily_loss_inr": 10,
+  "max_drawdown_inr": 25,
+  "max_daily_entries": 3,
+  "max_hold_minutes": 120,
+  "cooldown_minutes": 10,
+  "target_pct": 3,
+  "min_stop_pct": 0.6,
+  "atr_multiple": 1.5,
+  "min_reward_risk": 1.5,
+  "min_quote_volume_usdt": 5000000,
+  "max_signal_age_seconds": 180,
+  "trial_days": 7,
+  "symbols": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "BNBUSDT",
+    "SOLUSDT",
+    "XRPUSDT",
+    "DOGEUSDT",
+    "ADAUSDT",
+    "TRXUSDT",
+    "LINKUSDT",
+    "LTCUSDT"
+  ],
+  "trial_deadline_utc": "2027-01-02T15:05:37+00:00"
+}

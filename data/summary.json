@@ -1,0 +1,16 @@
+{
+  "start_inr": 550,
+  "cash_inr": 550.0,
+  "equity_inr": 550.0,
+  "net_inr": 0.0,
+  "realized_inr": 0.0,
+  "fees_inr": 0.0,
+  "closed": 0,
+  "win_pct": null,
+  "max_drawdown_inr": 0,
+  "gaps": 0,
+  "position": null,
+  "halt": false,
+  "last_observation": null,
+  "stale_mark": false
+}
