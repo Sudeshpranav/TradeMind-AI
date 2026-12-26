@@ -1,1 +1,2 @@
 id,symbol,strategies,entry_time,exit_time,qty,entry,exit,stop,target,buy_fee,sell_fee,net_inr,reason
+1,DOGEUSDT,['Trend pullback'],2026-12-26T20:41:15+05:30,2026-12-27T01:03:09+05:30,123,0.049374675000,0.049195390000,0.0490784269500,0.05085591525000,0.006073085025000,0.006051032970000,-3.07585556955,TIME
