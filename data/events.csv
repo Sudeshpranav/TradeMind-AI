@@ -30,3 +30,14 @@ time,symbol,action,detail
 2026-12-27T11:44:24+05:30,LTCUSDT,GAP_AUDIT,"Gap of 228.9 min; 44 full candles inspected; stop touch=False, target touch=False; no retroactive fill"
 2026-12-27T11:44:24+05:30,LTCUSDT,SELL_PAPER,GAP_TIME; net INR -2.02
 2026-12-27T11:53:18+05:30,,GAP,Scheduled observation missed; no historical executions invented
+2026-12-27T12:25:57+05:30,,GAP,Scheduled observation missed; no historical executions invented
+2026-12-27T12:25:57+05:30,BTCUSDT,SCAN,No technical signal | 
+2026-12-27T12:25:57+05:30,ETHUSDT,SCAN,No technical signal | 
+2026-12-27T12:25:57+05:30,BNBUSDT,SCAN,No technical signal | 
+2026-12-27T12:25:57+05:30,SOLUSDT,SCAN,No technical signal | 
+2026-12-27T12:25:57+05:30,XRPUSDT,SCAN,No technical signal | 
+2026-12-27T12:25:57+05:30,DOGEUSDT,SCAN,No technical signal | 
+2026-12-27T12:25:57+05:30,ADAUSDT,SCAN,No technical signal | 
+2026-12-27T12:25:57+05:30,TRXUSDT,SCAN,Validation gate: no qualified strategy | Trend pullback
+2026-12-27T12:25:57+05:30,LINKUSDT,SCAN,Low 24h volume | EMA trend
+2026-12-27T12:25:57+05:30,LTCUSDT,SCAN,No technical signal | 

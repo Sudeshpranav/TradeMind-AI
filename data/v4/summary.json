@@ -1,37 +1,24 @@
 {
   "version": "4.0-arena-1",
-  "last_observation": "2026-12-27T11:53:18+05:30",
-  "observations": 1,
-  "gaps": 0,
+  "last_observation": "2026-12-27T12:25:57+05:30",
+  "observations": 2,
+  "gaps": 1,
   "capital_per_bot_inr": 550,
   "bots": {
+    "Adaptive spot grid": {
+      "equity_inr": 550.0,
+      "net_inr": 0.0,
+      "realized_inr": 0.0,
+      "fees_inr": 0.0,
+      "closed": 0,
+      "win_pct": null,
+      "drawdown_inr": 0,
+      "profit_factor": null,
+      "open": 0,
+      "halt": false,
+      "symbols": []
+    },
     "EMA trend": {
-      "equity_inr": 550.0,
-      "net_inr": 0.0,
-      "realized_inr": 0.0,
-      "fees_inr": 0.0,
-      "closed": 0,
-      "win_pct": null,
-      "drawdown_inr": 0,
-      "profit_factor": null,
-      "open": 0,
-      "halt": false,
-      "symbols": []
-    },
-    "Volume breakout": {
-      "equity_inr": 550.0,
-      "net_inr": 0.0,
-      "realized_inr": 0.0,
-      "fees_inr": 0.0,
-      "closed": 0,
-      "win_pct": null,
-      "drawdown_inr": 0,
-      "profit_factor": null,
-      "open": 0,
-      "halt": false,
-      "symbols": []
-    },
-    "Trend pullback": {
       "equity_inr": 550.0,
       "net_inr": 0.0,
       "realized_inr": 0.0,
@@ -57,7 +44,7 @@
       "halt": false,
       "symbols": []
     },
-    "Adaptive spot grid": {
+    "Range mean reversion": {
       "equity_inr": 550.0,
       "net_inr": 0.0,
       "realized_inr": 0.0,
@@ -70,7 +57,20 @@
       "halt": false,
       "symbols": []
     },
-    "Range mean reversion": {
+    "Trend pullback": {
+      "equity_inr": 550.0,
+      "net_inr": 0.0,
+      "realized_inr": 0.0,
+      "fees_inr": 0.0,
+      "closed": 0,
+      "win_pct": null,
+      "drawdown_inr": 0,
+      "profit_factor": null,
+      "open": 0,
+      "halt": false,
+      "symbols": []
+    },
+    "Volume breakout": {
       "equity_inr": 550.0,
       "net_inr": 0.0,
       "realized_inr": 0.0,
