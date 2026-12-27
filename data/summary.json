@@ -8,12 +8,12 @@
   "closed": 2,
   "win_pct": 0.0,
   "max_drawdown_inr": 5.220831149550008,
-  "gaps": 9,
+  "gaps": 10,
   "engine_version": "3.2",
   "recovery_streak": 0,
   "validated_strategies": [],
   "position": null,
   "halt": false,
-  "last_observation": "2026-12-28T00:06:11+05:30",
+  "last_observation": "2026-12-28T04:09:45+05:30",
   "stale_mark": false
 }
