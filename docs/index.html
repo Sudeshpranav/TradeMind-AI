@@ -9,7 +9,7 @@
 </style>
 </head>
 <body><main>
-<header class="top"><div class="brand"><div class="logo" aria-hidden="true">T</div><div><h1>TradeMind AI <span class="muted">V3.1</span></h1><p class="muted">Crypto paper-trading monitor</p></div></div><div class="toolbar"><span class="pill">SIMULATION ONLY</span><button id="refresh">Refresh now</button><a class="button" href="https://github.com/Sudeshpranav/TradeMind-AI/actions" target="_blank" rel="noopener">Bot runs</a></div></header>
+<header class="top"><div class="brand"><div class="logo" aria-hidden="true">T</div><div><h1>TradeMind AI <span class="muted">V3.2</span></h1><p class="muted">Crypto paper-trading monitor</p></div></div><div class="toolbar"><span class="pill">SIMULATION ONLY</span><button id="refresh">Refresh now</button><a class="button" href="https://github.com/Sudeshpranav/TradeMind-AI/actions" target="_blank" rel="noopener">Bot runs</a></div></header>
 <div class="statusbar"><div class="status"><strong id="ledgerStatus">Connecting to saved ledger…</strong><span id="ledgerDetail">Checking GitHub every 30 seconds.</span></div><div class="status"><strong id="marketStatus">Connecting to Binance…</strong><span id="marketDetail">Public market quote every 10 seconds.</span></div></div>
 <section class="metrics" aria-label="Performance metrics">
 <div class="card"><div class="label">Starting virtual capital</div><div class="val" id="start">—</div><small>Fixed INR conversion</small></div>
@@ -17,7 +17,7 @@
 <div class="card"><div class="label">Live estimated equity</div><div class="val" id="liveEquity">—</div><small id="livePnl">Based on current bid, when available</small></div>
 <div class="card"><div class="label">Realized P&L</div><div class="val" id="realized">—</div><small id="closed">Closed virtual trades: —</small></div>
 </section>
-<section class="panel"><div class="head"><div><h2>Portfolio equity</h2><small>Recorded observations and a separate live estimate for the open virtual position</small></div><div class="legend"><span><i></i>Saved equity</span><span><i class="dashed"></i>Live estimate</span></div></div><div class="chart" id="equityBox"><canvas id="equityChart" aria-label="Virtual portfolio equity chart"></canvas><div class="tip" id="eqTip"></div></div><small id="equityHint">Waiting for the ledger. No simulated points are invented.</small></section>
+<section class="panel"><div class="head"><div><h2>Strategy validation</h2><p class="muted" id="validationStatus">Loading historical results…</p></div><a class="button" href="https://github.com/Sudeshpranav/TradeMind-AI/blob/main/data/validation.md" target="_blank" rel="noopener">Validation report</a></div><div class="scroll"><table><thead><tr><th>Strategy</th><th>Calibration net</th><th>Holdout net</th><th>Holdout trades</th><th>Gate</th></tr></thead><tbody id="validationRows"></tbody></table></div><small id="validationNote">New entries require validated strategies and timely observations.</small></section><section class="panel"><div class="head"><div><h2>Portfolio equity</h2><small>Recorded observations and a separate live estimate for the open virtual position</small></div><div class="legend"><span><i></i>Saved equity</span><span><i class="dashed"></i>Live estimate</span></div></div><div class="chart" id="equityBox"><canvas id="equityChart" aria-label="Virtual portfolio equity chart"></canvas><div class="tip" id="eqTip"></div></div><small id="equityHint">Waiting for the ledger. No simulated points are invented.</small></section>
 <section class="layout">
 <div class="panel"><div class="head"><div><h2 id="marketTitle">Live market · 5m candles</h2><div class="marketprice" id="price">—</div></div><label><select id="symbol" aria-label="Market symbol"><option>BTCUSDT</option><option>ETHUSDT</option><option>BNBUSDT</option><option>SOLUSDT</option><option>XRPUSDT</option><option>DOGEUSDT</option><option>ADAUSDT</option><option>TRXUSDT</option><option>LINKUSDT</option><option>LTCUSDT</option></select></label></div><div class="chart" id="candleBox"><canvas id="candleChart" aria-label="Live five-minute Binance candles"></canvas><div class="tip" id="candleTip"></div></div><small id="candleHint">Candles refresh every 30 seconds. The final candle may be forming.</small></div>
 <div class="panel"><div class="head"><h2>Paper position</h2><span id="posTag" class="muted">—</span></div><div class="summarygrid" id="position"></div><p class="muted" style="margin-top:15px;font-size:13px" id="positionNote">Waiting for saved state.</p><div class="head" style="margin-top:22px"><h2>Risk and execution</h2></div><div class="summarygrid" id="risk"></div></div>
@@ -31,7 +31,7 @@ const RAW="https://raw.githubusercontent.com/Sudeshpranav/TradeMind-AI/main/";
 const API="https://data-api.binance.vision/api/v3/";
 const $=id=>document.getElementById(id);
 let state=null,config=null, live=null, bars=[], marketQuote=null, ledgerBusy=false, quoteBusy=false, candleBusy=false, autoSymbol=true, lastLedgerOK=0,lastQuoteOK=0, refreshSeq=0,selected="BTCUSDT", candleSymbol="";
-let ledgerError="",marketError="",candleError="";
+let ledgerError="",marketError="",candleError="",validation=null;
 const INR=new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",minimumFractionDigits:2,maximumFractionDigits:2});
 const money=x=>Number.isFinite(Number(x))&&x!==null?INR.format(Number(x)):"—";
 const signed=x=>x===null||!Number.isFinite(x)?"—":(x>=0?"+":"−")+money(Math.abs(x));
@@ -61,6 +61,7 @@ async function refreshLedger(){
    if(prev!==state.position?.symbol){live=null;if(autoSymbol&&state.position){selected=state.position.symbol;$("symbol").value=selected;bars=[];marketQuote=null;candleSymbol="";refreshCandles()}}
   }
   lastLedgerOK=Date.now();ledgerError="";render();
+  try{validation=await raw("data/validation.json");renderValidation()}catch(e){say("validationStatus","Validation report unavailable");}
  }catch(e){ledgerError=e.message;render()}finally{ledgerBusy=false}
 }
 async function quote(sym){
@@ -84,6 +85,7 @@ async function refreshCandles(){
   if(selected===sym){bars=r.map(x=>({t:Number(x[0]),o:Number(x[1]),h:Number(x[2]),l:Number(x[3]),c:Number(x[4]),end:Number(x[6])})).filter(x=>[x.t,x.o,x.h,x.l,x.c,x.end].every(Number.isFinite)&&x.l>0);candleSymbol=sym;candleError=""}
  }catch(e){candleError=e.message}finally{candleBusy=false;render()}
 }
+function renderValidation(){if(!validation)return;const names=Object.keys(validation.enabled||{});say("validationStatus",names.length?"Qualified: "+names.join(", "):"No strategy qualified · new entries blocked by V3.2");$("validationStatus").className=names.length?"good":"warn";const tbody=$("validationRows");tbody.replaceChildren();for(const [name,v] of Object.entries(validation.individual||{})){let row=tbody.insertRow();[name,signed(v.calibration.net_inr),signed(v.holdout.net_inr),String(v.holdout.closed),v.qualified?"Passed":"Blocked"].forEach((x,i)=>{let c=row.insertCell();c.textContent=x;if(i===1||i===2)c.className=(x.startsWith("−")?"err":"good")+" num"})}say("validationNote",(state?.engine_version==="3.2"?"V3.2 ledger active":"Awaiting first V3.2 ledger observation")+" · Timely recovery: "+(state?.recovery_streak??0)+"/2 · Historical simulation, no guaranteed profit.")}
 function render(){
  const now=Date.now(),obs=state?.last_poll||0;
  if(ledgerError)status("ledgerStatus","Ledger read failed · "+ledgerError,"err");
@@ -110,7 +112,7 @@ function render(){
  say("positionNote",p?(p.strategies||[]).join(" · ")+(p.exit_requested?" · Exit requested: "+p.exit_requested:"")+" · Live quote does not execute a sale.":"No open paper position.");
  statBlock($("risk"),[["Max drawdown",money(state.max_dd)],["Recorded gaps",state.gaps],["Risk halt",state.halt?"ON":"OFF"],["Fee / side",config.fee_pct+"%"],["Slippage / side",config.slippage_pct+"%"],["Virtual cash",money(Number(state.cash)*fx)]]);
  let tb=$("trades");tb.replaceChildren();if(!state.trades.length){let row=tb.insertRow(),cell=row.insertCell();cell.colSpan=5;cell.textContent="No closed virtual trades yet."}else for(const x of state.trades.slice(-20).reverse()){let row=tb.insertRow();[x.symbol,(x.strategies||[]).join(", "),x.reason,signed(Number(x.net_inr)),clock(x.exit_ms)].forEach((v,i)=>{let c=row.insertCell();c.textContent=v;if(i===3)c.className=Number(x.net_inr)>=0?"good num":"err num"})}
- draw();
+ renderValidation();draw();
 }
 let eqHit=[],candleHit=[];
 function ctxFor(id){let cv=$(id),w=cv.clientWidth,h=cv.clientHeight,dpr=Math.min(2,window.devicePixelRatio||1);if(!w||!h)return null;cv.width=w*dpr;cv.height=h*dpr;let ctx=cv.getContext("2d");ctx.scale(dpr,dpr);ctx.font="12px system-ui";ctx.lineJoin="round";return {ctx,w,h}}

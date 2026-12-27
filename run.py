@@ -5,7 +5,8 @@ from hashlib import sha256
 from datetime import datetime
 from html import escape
 from market import fetch
-from engine import canonical, new, process, metrics
+from engine import canonical, new, process, metrics, config_id
+from quality import POLICY_VERSION, STRATEGIES
 
 ROOT=Path(__file__).resolve().parent
 DATA=ROOT/"data"
@@ -52,10 +53,10 @@ def dashboard(c,s,diagnostics):
     atomic(DATA/"equity.svg",svg.encode())
     def fmt(v): return "—" if v is None else f"{v:.2f}" if isinstance(v,float) else str(v)
     def cell(v): return str(v).replace("|","\\|").replace("\n"," ")
-    lines=["# TradeMind AI V3.1 — Paper performance","","> Virtual money only. Fees/slippage modeled, INR conversion fixed. No real orders. Delays can miss both stops and targets.","",
+    lines=["# TradeMind AI V3.2 — Paper performance","","> Virtual money only. Fees/slippage modeled, INR conversion fixed. No real orders. Delays can miss both stops and targets.","",
            f"Last observation (IST): **{m['last_observation'] or 'Awaiting first observation'}**","",
            "| Metric | Value |","|---|---:|"]+[f"| {k.replace('_',' ').title()} | {fmt(v)} |" for k,v in m.items()]
-    lines+=["","![Equity chart](equity.svg)","","## Latest market scan","","| Pair | Status | Strategies | RSI | RVOL | Min USDT | Capital / risk check |","|---|---|---|---:|---:|---:|---|"]
+    lines+=["","![Equity chart](equity.svg)","","[Historical validation report](validation.json) · New entries require validated strategies and timely observations.","","## Latest market scan","","| Pair | Status | Strategies | RSI | RVOL | Min USDT | Capital / risk check |","|---|---|---|---:|---:|---:|---|"]
     for d in diagnostics:
         lines.append("| "+" | ".join(map(cell,[d["symbol"],d["status"],", ".join(d["matches"]) or "—",fmt(d.get("rsi")),fmt(d.get("rvol")),fmt(d.get("min_notional")),d.get("funding_check","—")]))+" |")
     lines+=["","## Recent virtual trades","","| Pair | Exit | Strategy | Net INR |","|---|---|---|---:|"]
@@ -64,6 +65,19 @@ def dashboard(c,s,diagnostics):
     if not s["trades"]: lines.append("| — | No exits yet | — | — |")
     lines+=["","[Trades CSV](trades.csv) · [Events CSV](events.csv) · [Equity CSV](equity.csv) · [Summary JSON](summary.json) · [Scanner JSON](scanner.json)",""]
     atomic(DATA/"dashboard.md","\n".join(lines).encode())
+
+def load_policy(c):
+    # Fail closed for missing or incompatible validation, but continue managing
+    # any existing virtual position. The report never changes the ledger cash.
+    try:
+        p=json.loads((DATA/"validation.json").read_text())
+        if p.get("version")!=POLICY_VERSION or p.get("config_id")!=config_id(c): raise ValueError("Validation version/config mismatch")
+        e=p.get("enabled",{})
+        if not isinstance(e,dict) or any(n not in STRATEGIES or not isinstance(v,(int,float)) or not v>0 for n,v in e.items()): raise ValueError("Invalid validation weights")
+        return p
+    except (OSError,ValueError,TypeError) as exc:
+        print("Validation unavailable; new entries disabled:",exc)
+        return {"enabled":{}}
 
 def main():
     parser=argparse.ArgumentParser()
@@ -88,7 +102,7 @@ def main():
             print(symbol,"volume",d["volume"],"min",d["rules"]["minN"],"candle",d["features"]["candle_end"])
         return 0 if not errors else 1
     if t<=s["last_poll"]: raise ValueError("Duplicate or backwards market clock")
-    s,diagnostics=process(c,s,t,data,errors)
+    s,diagnostics=process(c,s,t,data,errors,policy=load_policy(c))
     save(s); dashboard(c,s,diagnostics)
     print(json.dumps(metrics(c,s),indent=2))
     return 0

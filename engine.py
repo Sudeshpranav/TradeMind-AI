@@ -4,6 +4,7 @@ from decimal import Decimal as D
 from market import dec, floor_step, ceil_step, valid
 from hashlib import sha256
 import json
+from quality import strategy_selection, rank
 
 def canonical(x):
     return json.dumps(x,sort_keys=True,separators=(",",":"),allow_nan=False).encode()
@@ -52,14 +53,22 @@ def realized(s):
 def log(s,t,action,detail,symbol=""):
     s["events"].append(dict(time=time_ist(t),action=action,symbol=symbol,detail=detail))
 
-def process(c,s,t,data,errors):
+def process(c,s,t,data,errors,policy=None):
     if s["config_id"]!=config_id(c): raise ValueError("Config changed; use a new experiment")
     if t<=s["last_poll"]: return s,[]
     fee,slip,fx=costs(c)
     if not s["started"]: s["started"]=t
     if t-s["started"]>=c["trial_days"]*86400000: return s,[]
-    if s["last_poll"] and t-s["last_poll"]>450000:
+    previous=s["last_poll"]
+    gap=bool(previous and t-previous>450000)
+    if gap:
         s["gaps"]+=1; log(s,t,"GAP","Scheduled observation missed; no historical executions invented")
+    if policy is not None:
+        # Recovery is intentionally conservative. Existing V3.1 cash and positions
+        # are retained; only new entries are gated by V3.2.
+        s["engine_version"]="3.2"
+        s["recovery_streak"]=0 if gap or errors or not previous else min(2,s.get("recovery_streak",0)+1)
+        s["validation_enabled"]=sorted(policy.get("enabled",{}))
     s["last_poll"]=t
     for sym,error in errors.items(): log(s,t,"DATA_ERROR",error,sym)
     pos=s["position"]; cash=dec(s["cash"])
@@ -68,9 +77,25 @@ def process(c,s,t,data,errors):
         rec=data.get(pos["symbol"])
         if rec is None or t-rec["observed"]>90000:
             stale=True; log(s,t,"STALE_MARK","No fresh data for held pair; no exit simulated",pos["symbol"])
+            if policy is not None and not pos.get("exit_requested"):
+                pos["exit_requested"]="DATA_GAP_RISK"; pos["gap_uncertain"]=True
         else:
             q,f=rec["quote"],rec["rules"]
             reason=pos.get("exit_requested")
+            if policy is not None and gap:
+                # Only complete bars strictly after previous observation/entry.
+                start=max(previous,pos["entry_ms"])
+                inspected=[r for r in rec.get("recent",[]) if r[0]>=start and r[0]+300000<=t]
+                missed_stop=any(dec(r[3])<=dec(pos["stop"]) for r in inspected)
+                missed_target=any(dec(r[2])>=dec(pos["target"]) for r in inspected)
+                pos["gap_uncertain"]=True
+                detail=f"Gap of {(t-previous)/60000:.1f} min; {len(inspected)} full candles inspected; stop touch={missed_stop}, target touch={missed_target}; no retroactive fill"
+                log(s,t,"GAP_AUDIT",detail,pos["symbol"])
+                if not reason:
+                    if missed_stop: reason="GAP_STOP_TOUCH"
+                    elif missed_target: reason="GAP_TARGET_TOUCH"
+                    elif t-pos["entry_ms"]>=c["max_hold_minutes"]*60000: reason="GAP_TIME"
+                    else: reason="GAP_RISK"
             if not reason:
                 if q["bid"]<=dec(pos["stop"]): reason="STOP"
                 elif q["bid"]>=dec(pos["target"]): reason="TARGET"
@@ -111,17 +136,22 @@ def process(c,s,t,data,errors):
         elif not a["matches"]: status="No technical signal"
         elif pos or s["position"]: status="Position occupied or just closed"
         elif s["halt"]: status="Drawdown halt"
+        elif policy is not None and not policy.get("enabled"): status="Validation gate: no qualified strategy"
+        elif policy is not None and s["recovery_streak"]<2: status="Schedule recovery: need two timely observations"
+        elif policy is not None and not strategy_selection(a,policy)[0]: status=strategy_selection(a,policy)[1]
         elif entries>=c["max_daily_entries"] or risk<=0: status="Daily risk or entry cap"
         elif t-s["last_exit"]<c["cooldown_minutes"]*60000: status="Cooldown"
         else:
             status=reason
             if p:
-                candidates.append((len(a["matches"]),a["rvol"],sym,p,a["matches"]))
+                names=strategy_selection(a,policy)[0] if policy is not None else a["matches"]
+                score=rank(a,names,policy,p) if policy is not None else (len(names),a["rvol"])
+                candidates.append((score,sym,p,names))
         diagnostics.append(dict(symbol=sym,status=status,matches=a["matches"],volume_usdt=float(rec["volume"]),
                                 price=float(q["bid"]),rsi=a["rsi"],ema9=a["ema9"],ema21=a["ema21"],macd=a["macd"],hist=a["hist"],atr=a["atr"],rvol=a["rvol"],min_notional=float(f["minN"]),funding_check=reason,spread_pct=float(spread)))
         if fresh: log(s,t,"SCAN",status+" | "+", ".join(a["matches"]),sym)
     if candidates:
-        _,_,sym,p,matches=max(candidates,key=lambda x:(x[0],x[1],x[2]))
+        _,sym,p,matches=max(candidates,key=lambda x:(x[0],x[1]))
         p.update(symbol=sym,strategies=matches,entry_ms=t,entry_time=time_ist(t),id=len(s["trades"])+1)
         q=data[sym]["quote"]; p["mark"]=str(dec(p["qty"])*q["bid"]*(1-slip)*(1-fee))
         cash-=dec(p["cost"]); s["position"]=p; s["cash"]=str(cash)
@@ -143,5 +173,5 @@ def metrics(c,s):
     n=len(s["trades"])
     return dict(start_inr=c["capital_inr"],cash_inr=float(dec(s["cash"])*fx),equity_inr=float(eq),net_inr=float(eq-dec(c["capital_inr"])),
       realized_inr=float(realized(s)*fx),fees_inr=float(fees*fx),closed=n,win_pct=100*sum(dec(x["net"])>0 for x in s["trades"])/n if n else None,
-      max_drawdown_inr=s["max_dd"],gaps=s["gaps"],position=s["position"]["symbol"] if s["position"] else None,halt=s["halt"],
+      max_drawdown_inr=s["max_dd"],gaps=s["gaps"],engine_version=s.get("engine_version","3.1"),recovery_streak=s.get("recovery_streak"),validated_strategies=s.get("validation_enabled"),position=s["position"]["symbol"] if s["position"] else None,halt=s["halt"],
       last_observation=time_ist(s["last_poll"]) if s["last_poll"] else None,stale_mark=s["equity"][-1]["stale"] if s["equity"] else False)

@@ -13,7 +13,7 @@ def get(endpoint, **params):
     if endpoint not in ALLOWED:
         raise ValueError("Public market data only")
     url = BASE + "/api/v3/" + endpoint + "?" + urlencode(params)
-    req = Request(url, method="GET", headers={"Accept":"application/json","User-Agent":"TradeMind-Paper-Lab/3.1","Cache-Control":"no-cache"})
+    req = Request(url, method="GET", headers={"Accept":"application/json","User-Agent":"TradeMind-Paper-Lab/3.2","Cache-Control":"no-cache"})
     with urlopen(req, timeout=12) as response:
         if not response.geturl().startswith(BASE + "/api/v3/"):
             raise ValueError("Unexpected redirect")
@@ -103,7 +103,7 @@ def indicators(rows):
         matches.append("Trend pullback")
     if rsi[-2]<35<=rsi[-1] and c[-1]>c[-2] and hist[-1]>hist[-2] and c[-1]>e21[-1]*0.97 and rv>=1.0:
         matches.append("RSI recovery")
-    return dict(ema9=e9[-1],ema21=e21[-1],rsi=rsi[-1],macd=macd[-1],hist=hist[-1],atr=atr,rvol=rv,matches=matches,candle_end=rows[-1][0]+INTERVAL)
+    return dict(close=c[-1],ema9=e9[-1],ema21=e21[-1],rsi=rsi[-1],macd=macd[-1],hist=hist[-1],atr=atr,rvol=rv,matches=matches,candle_end=rows[-1][0]+INTERVAL)
 
 def ev_ok(e9,e21):
     return e9[-1]>e21[-1]
@@ -121,7 +121,8 @@ def fetch(symbols):
         try:
             rules = parse_rules(info[symbol])
             raw = get("klines",symbol=symbol,interval="5m",limit=250)
-            features = indicators(bars(raw,now()))
+            closed = bars(raw,now())
+            features = indicators(closed)
             ref = get("avgPrice",symbol=symbol)
             book = get("ticker/bookTicker",symbol=symbol)
             if book["symbol"] != symbol:
@@ -129,7 +130,7 @@ def fetch(symbols):
             quote = dict(bid=dec(book["bidPrice"]),ask=dec(book["askPrice"]),bidqty=dec(book["bidQty"]),askqty=dec(book["askQty"]),ref=dec(ref["price"]))
             if min(quote.values())<=0 or quote["bid"]>quote["ask"]:
                 raise ValueError("Invalid book")
-            return symbol,dict(rules=rules,features=features,quote=quote,volume=volumes[symbol],observed=now()),None
+            return symbol,dict(rules=rules,features=features,quote=quote,volume=volumes[symbol],observed=now(),recent=closed),None
         except Exception as exc:
             return symbol,None,type(exc).__name__+": "+str(exc)[:200]
     data, errors = {}, {}

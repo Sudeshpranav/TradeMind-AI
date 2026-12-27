@@ -1,10 +1,20 @@
-# TradeMind AI V3.1 | Crypto forward-test lab
+# TradeMind AI V3.2 | Crypto forward-test lab
 
 **Paper only · 550 virtual INR · 10 spot pairs · 5-minute candles**
 
 [Performance dashboard](data/dashboard.md) | [Trading log](data/trades.csv) | [Scan log](data/events.csv) | [GitHub Actions](../../actions)
 
 This is an educational, seven-day forward test of an experimental software strategy. It uses only unsigned public Binance market data GET requests. It cannot access an exchange account, place an order or handle funds. No API key, payment card, LLM subscription, GPU, futures, leverage or private data is needed. The four technical rules are deterministic hypotheses, not ML models or promises of profit.
+
+## V3.2 update
+
+[Historical validation report](data/validation.md) · [Machine-readable evidence](data/validation.json)
+
+14 days of Binance five-minute history (plus warm-up), fixed before the V3.1 live trial, were split chronologically into seven-day calibration and holdout folds. Each strategy was tested separately; a shared portfolio must also pass before new entries are permitted. Results include modeled fees, spread and slippage, lot/notional constraints, conservative same-candle stop precedence and next-candle open fills. No candidate qualified, so V3.2 blocks new entries without resetting the original ledger. Backtest assumptions are explicitly stated in the report.
+
+New entries require an uptrend, ATR between 0.06% and 0.8%, relative volume >= 1.1, a validated strategy, and two consecutive timely observations after gaps. Candidate ranking uses calibration mean closed net, signal count, reward/risk and relative volume. On missing or delayed observations, the bot logs uncertain stop/target touches in fully known candles and exits an existing position only at a fresh observed bid when exchange constraints allow. No retroactive fills, no guaranteed profits.
+
+GitHub Actions remains best-effort; no change can guarantee five-minute triggers. The schedule runs one minute after candle boundaries where possible, and the dashboard exposes missed observations. For an existing always-on Linux host, `python observe_loop.py` provides a single-writer, aligned loop with timeout recovery and a local persistent ledger. Disable GitHub Actions before migrating state, use the current state snapshot and existing config, and never run both writers. The alternate host must stay online and have Binance endpoint access; it is not deployed here. No new paid resources or credentials were added.
 
 ## Parameters
 
@@ -26,7 +36,7 @@ python run.py --probe
 python run.py
 ```
 
-The workflow uses Linux standard public-repository runners, with cron at minutes 2,7,...57 UTC. Scheduled jobs may start late or be dropped. Private repositories are explicitly skipped to avoid metered runner usage. Only repository data is committed. Concurrency prevents parallel portfolio writers, a push conflict fails without overwriting state, and state integrity is checked by SHA-256 at every restart. A corrupted or mismatched configuration fails closed; recover the state from Git history. Do not alter config during a trial. Use a fresh experiment for parameter changes.
+The workflow uses Linux standard public-repository runners, with cron at minutes 1,6,...56 UTC. Scheduled jobs may start late or be dropped. Private repositories are explicitly skipped to avoid metered runner usage. Only repository data is committed. Concurrency prevents parallel portfolio writers, a push conflict fails without overwriting state, and state integrity is checked by SHA-256 at every restart. A corrupted or mismatched configuration fails closed; recover the state from Git history. Do not alter config during a trial. Use a fresh experiment for parameter changes.
 
 In Actions, select **TradeMind forward test** → **Run workflow**. Enable probe_only to verify market access without trading. The normal run uses public snapshots and updates the dashboard. Automatic scheduling is best-effort, not a guaranteed always-on server. At the configured UTC deadline (seven days after project creation), or after seven days from the first observation if earlier, the next scheduled job attempts to disable its workflow. Any open hypothetical position is retained and can be stale at the end. Disable the workflow at any time in Actions. The absolute deadline also limits experiments that never get a successful observation. Public repositories have free standard runners, subject to GitHub usage limits/policies; never choose a larger paid runner. The purpose of this schedule is to test this repository's own software and publish experimental results for review, not operate a commercial trading service or mine crypto.
 

@@ -1,0 +1,149 @@
+{
+  "version": "3.2-quality-v1",
+  "config_id": "a5a9723d809fa64bbd7411cf8a4dc23a0c1dc99cef6048c82ee419c8e71cb1b8",
+  "history_sha256": "72d65e39448fb74d45c09ba719b7f4857adaabda31017eddf23c612ee9e70f16",
+  "start_ist": "2026-12-12T20:40:00+05:30",
+  "split_ist": "2026-12-19T20:40:00+05:30",
+  "end_ist": "2026-12-26T20:40:00+05:30",
+  "closed_bars_per_pair": 4320,
+  "criteria": "At least 10 closed trades per fold, positive realized and marked net, profit factor >= 1.2 when losses exist, no blocked exits; combined portfolio must also pass.",
+  "assumptions": "Binance public spot klines; fee and spread assumptions; current filters used as proxy; 0.05% assumed full spread; next candle open entries; stop first when both hit; no historical book depth; test period before original live trial; final open marked, not force sold.",
+  "individual": {
+    "EMA trend": {
+      "calibration": {
+        "net_inr": -26.4709,
+        "realized_inr": -26.4709,
+        "closed": 8,
+        "win_pct": 12.5,
+        "profit_factor": 0.0209,
+        "mean_closed_inr": -3.3089,
+        "drawdown_inr": 26.4709,
+        "fees_inr": 7.8221,
+        "open_position": null,
+        "blocked_exits": 0
+      },
+      "holdout": {
+        "net_inr": -26.3245,
+        "realized_inr": -26.3245,
+        "closed": 11,
+        "win_pct": 18.18,
+        "profit_factor": 0.1687,
+        "mean_closed_inr": -2.3931,
+        "drawdown_inr": 26.3245,
+        "fees_inr": 11.6889,
+        "open_position": null,
+        "blocked_exits": 0
+      },
+      "qualified": false
+    },
+    "Volume breakout": {
+      "calibration": {
+        "net_inr": -23.9625,
+        "realized_inr": -23.9625,
+        "closed": 8,
+        "win_pct": 0.0,
+        "profit_factor": 0.0,
+        "mean_closed_inr": -2.9953,
+        "drawdown_inr": 25.6367,
+        "fees_inr": 7.7574,
+        "open_position": null,
+        "blocked_exits": 0
+      },
+      "holdout": {
+        "net_inr": -20.4401,
+        "realized_inr": -20.4401,
+        "closed": 10,
+        "win_pct": 20.0,
+        "profit_factor": 0.2108,
+        "mean_closed_inr": -2.044,
+        "drawdown_inr": 25.2181,
+        "fees_inr": 9.6805,
+        "open_position": null,
+        "blocked_exits": 0
+      },
+      "qualified": false
+    },
+    "Trend pullback": {
+      "calibration": {
+        "net_inr": -26.1827,
+        "realized_inr": -26.1827,
+        "closed": 7,
+        "win_pct": 0.0,
+        "profit_factor": 0.0,
+        "mean_closed_inr": -3.7404,
+        "drawdown_inr": 26.1827,
+        "fees_inr": 6.9977,
+        "open_position": null,
+        "blocked_exits": 0
+      },
+      "holdout": {
+        "net_inr": -22.7488,
+        "realized_inr": -22.7488,
+        "closed": 12,
+        "win_pct": 41.67,
+        "profit_factor": 0.2077,
+        "mean_closed_inr": -1.8957,
+        "drawdown_inr": 26.4862,
+        "fees_inr": 12.6787,
+        "open_position": null,
+        "blocked_exits": 0
+      },
+      "qualified": false
+    },
+    "RSI recovery": {
+      "calibration": {
+        "net_inr": 0.0,
+        "realized_inr": 0,
+        "closed": 0,
+        "win_pct": null,
+        "profit_factor": null,
+        "mean_closed_inr": null,
+        "drawdown_inr": 0,
+        "fees_inr": 0.0,
+        "open_position": null,
+        "blocked_exits": 0
+      },
+      "holdout": {
+        "net_inr": 0.0,
+        "realized_inr": 0,
+        "closed": 0,
+        "win_pct": null,
+        "profit_factor": null,
+        "mean_closed_inr": null,
+        "drawdown_inr": 0,
+        "fees_inr": 0.0,
+        "open_position": null,
+        "blocked_exits": 0
+      },
+      "qualified": false
+    }
+  },
+  "baseline": {
+    "calibration": {
+      "net_inr": -24.9673,
+      "realized_inr": -24.9673,
+      "closed": 7,
+      "win_pct": 0.0,
+      "profit_factor": 0.0,
+      "mean_closed_inr": -3.5668,
+      "drawdown_inr": 27.4676,
+      "fees_inr": 6.9114,
+      "open_position": null,
+      "blocked_exits": 0
+    },
+    "holdout": {
+      "net_inr": -25.1522,
+      "realized_inr": -25.1522,
+      "closed": 9,
+      "win_pct": 22.22,
+      "profit_factor": 0.1608,
+      "mean_closed_inr": -2.7947,
+      "drawdown_inr": 25.1522,
+      "fees_inr": 9.5627,
+      "open_position": null,
+      "blocked_exits": 0
+    }
+  },
+  "candidate": null,
+  "enabled": {}
+}
