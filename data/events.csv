@@ -52,3 +52,14 @@ time,symbol,action,detail
 2026-12-27T19:07:08+05:30,TRXUSDT,SCAN,No technical signal | 
 2026-12-27T19:07:08+05:30,LINKUSDT,SCAN,Low 24h volume | 
 2026-12-27T19:07:08+05:30,LTCUSDT,SCAN,No technical signal | 
+2026-12-28T00:06:11+05:30,,GAP,Scheduled observation missed; no historical executions invented
+2026-12-28T00:06:11+05:30,BTCUSDT,SCAN,Validation gate: no qualified strategy | EMA trend
+2026-12-28T00:06:11+05:30,ETHUSDT,SCAN,"Validation gate: no qualified strategy | EMA trend, Trend pullback"
+2026-12-28T00:06:11+05:30,BNBUSDT,SCAN,Validation gate: no qualified strategy | EMA trend
+2026-12-28T00:06:11+05:30,SOLUSDT,SCAN,No technical signal | 
+2026-12-28T00:06:11+05:30,XRPUSDT,SCAN,No technical signal | 
+2026-12-28T00:06:11+05:30,DOGEUSDT,SCAN,"Validation gate: no qualified strategy | EMA trend, Trend pullback"
+2026-12-28T00:06:11+05:30,ADAUSDT,SCAN,No technical signal | 
+2026-12-28T00:06:11+05:30,TRXUSDT,SCAN,No technical signal | 
+2026-12-28T00:06:11+05:30,LINKUSDT,SCAN,"Validation gate: no qualified strategy | EMA trend, Trend pullback"
+2026-12-28T00:06:11+05:30,LTCUSDT,SCAN,No technical signal | 
