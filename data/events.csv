@@ -26,3 +26,6 @@ time,symbol,action,detail
 2026-12-27T07:55:33+05:30,LINKUSDT,SCAN,No technical signal | 
 2026-12-27T07:55:33+05:30,LTCUSDT,SCAN,Eligible | RSI recovery
 2026-12-27T07:55:33+05:30,LTCUSDT,BUY_PAPER,RSI recovery
+2026-12-27T11:44:24+05:30,,GAP,Scheduled observation missed; no historical executions invented
+2026-12-27T11:44:24+05:30,LTCUSDT,GAP_AUDIT,"Gap of 228.9 min; 44 full candles inspected; stop touch=False, target touch=False; no retroactive fill"
+2026-12-27T11:44:24+05:30,LTCUSDT,SELL_PAPER,GAP_TIME; net INR -2.02
