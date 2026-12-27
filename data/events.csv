@@ -14,3 +14,15 @@ time,symbol,action,detail
 2026-12-27T01:03:09+05:30,,GAP,Scheduled observation missed; no historical executions invented
 2026-12-27T01:03:09+05:30,DOGEUSDT,SELL_PAPER,TIME; net INR -3.08
 2026-12-27T04:29:28+05:30,,GAP,Scheduled observation missed; no historical executions invented
+2026-12-27T07:55:33+05:30,,GAP,Scheduled observation missed; no historical executions invented
+2026-12-27T07:55:33+05:30,BTCUSDT,SCAN,No technical signal | 
+2026-12-27T07:55:33+05:30,ETHUSDT,SCAN,No technical signal | 
+2026-12-27T07:55:33+05:30,BNBUSDT,SCAN,No technical signal | 
+2026-12-27T07:55:33+05:30,SOLUSDT,SCAN,No technical signal | 
+2026-12-27T07:55:33+05:30,XRPUSDT,SCAN,No technical signal | 
+2026-12-27T07:55:33+05:30,DOGEUSDT,SCAN,No technical signal | 
+2026-12-27T07:55:33+05:30,ADAUSDT,SCAN,No technical signal | 
+2026-12-27T07:55:33+05:30,TRXUSDT,SCAN,No technical signal | 
+2026-12-27T07:55:33+05:30,LINKUSDT,SCAN,No technical signal | 
+2026-12-27T07:55:33+05:30,LTCUSDT,SCAN,Eligible | RSI recovery
+2026-12-27T07:55:33+05:30,LTCUSDT,BUY_PAPER,RSI recovery

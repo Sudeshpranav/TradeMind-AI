@@ -2,23 +2,23 @@
 
 > Virtual money only. Fees/slippage modeled, INR conversion fixed. No real orders. Delays can miss both stops and targets.
 
-Last observation (IST): **2026-12-27T04:29:28+05:30**
+Last observation (IST): **2026-12-27T07:55:33+05:30**
 
 | Metric | Value |
 |---|---:|
 | Start Inr | 550 |
-| Cash Inr | 546.92 |
-| Equity Inr | 546.92 |
-| Net Inr | -3.08 |
+| Cash Inr | 3.73 |
+| Equity Inr | 545.17 |
+| Net Inr | -4.83 |
 | Realized Inr | -3.08 |
-| Fees Inr | 1.09 |
+| Fees Inr | 1.63 |
 | Closed | 1 |
 | Win Pct | 0.00 |
-| Max Drawdown Inr | 3.21 |
-| Gaps | 3 |
-| Position | — |
+| Max Drawdown Inr | 4.96 |
+| Gaps | 4 |
+| Position | LTCUSDT |
 | Halt | False |
-| Last Observation | 2026-12-27T04:29:28+05:30 |
+| Last Observation | 2026-12-27T07:55:33+05:30 |
 | Stale Mark | False |
 
 ![Equity chart](equity.svg)
@@ -27,16 +27,16 @@ Last observation (IST): **2026-12-27T04:29:28+05:30**
 
 | Pair | Status | Strategies | RSI | RVOL | Min USDT | Capital / risk check |
 |---|---|---|---:|---:|---:|---|
-| BTCUSDT | Candle already seen or stale | — | 49.78 | 0.54 | 5.00 | Eligible |
-| ETHUSDT | Candle already seen or stale | — | 51.87 | 0.47 | 5.00 | Eligible |
-| BNBUSDT | Candle already seen or stale | — | 49.30 | 0.45 | 5.00 | Eligible |
-| SOLUSDT | Candle already seen or stale | — | 45.73 | 1.01 | 5.00 | Eligible |
-| XRPUSDT | Candle already seen or stale | — | 48.32 | 0.41 | 5.00 | Eligible |
-| DOGEUSDT | Candle already seen or stale | — | 37.84 | 0.07 | 1.00 | Eligible |
-| ADAUSDT | Candle already seen or stale | — | 43.10 | 0.16 | 5.00 | Eligible |
-| TRXUSDT | Candle already seen or stale | — | 40.49 | 2.11 | 5.00 | Eligible |
-| LINKUSDT | Candle already seen or stale | — | 45.71 | 0.36 | 5.00 | Eligible |
-| LTCUSDT | Candle already seen or stale | — | 47.45 | 0.41 | 5.00 | Eligible |
+| BTCUSDT | No technical signal | — | 42.06 | 0.45 | 5.00 | Eligible |
+| ETHUSDT | No technical signal | — | 43.70 | 0.64 | 5.00 | Eligible |
+| BNBUSDT | No technical signal | — | 39.56 | 2.80 | 5.00 | Eligible |
+| SOLUSDT | No technical signal | — | 37.64 | 0.93 | 5.00 | Eligible |
+| XRPUSDT | No technical signal | — | 40.36 | 1.74 | 5.00 | Eligible |
+| DOGEUSDT | No technical signal | — | 34.77 | 1.36 | 1.00 | Eligible |
+| ADAUSDT | No technical signal | — | 39.80 | 1.74 | 5.00 | Eligible |
+| TRXUSDT | No technical signal | — | 46.43 | 0.22 | 5.00 | Eligible |
+| LINKUSDT | No technical signal | — | 39.74 | 0.42 | 5.00 | Eligible |
+| LTCUSDT | Virtual entry | RSI recovery | 38.88 | 1.09 | 5.00 | Eligible |
 
 ## Recent virtual trades
 
