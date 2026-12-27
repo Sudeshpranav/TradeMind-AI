@@ -1,8 +1,8 @@
 {
   "version": "4.0-arena-1",
-  "last_observation": "2026-12-27T12:25:57+05:30",
-  "observations": 2,
-  "gaps": 1,
+  "last_observation": "2026-12-27T19:07:08+05:30",
+  "observations": 3,
+  "gaps": 2,
   "capital_per_bot_inr": 550,
   "bots": {
     "Adaptive spot grid": {
