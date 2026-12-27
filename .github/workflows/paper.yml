@@ -66,3 +66,4 @@ jobs:
             git push origin HEAD:${{ github.event.repository.default_branch }}
           fi
           cat data/dashboard.md >> "$GITHUB_STEP_SUMMARY"
+          cat data/v4/dashboard.md >> "$GITHUB_STEP_SUMMARY"

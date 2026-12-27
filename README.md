@@ -48,3 +48,15 @@ If Binance is blocked from a runner, the workflow fails closed. Do not bypass ge
 - GitHub scheduling: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule
 - GitHub Actions billing: https://docs.github.com/en/billing/concepts/product-billing/github-actions
 - GitHub Actions terms: https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features
+
+## V4 comparative paper arena
+
+Six virtual portfolios (INR 550 each, independent of V3.2), identical ten-pair market observations and modeled fees, slippage, exchange limits and risk constraints. EMA trend, volume breakout, trend pullback, RSI recovery, adaptive sampled spot grid and range mean reversion. Cash is a no-trade benchmark. Grid uses up to three lots when minimum orders and risk allow; it is not a recreation of Binance's resting-order bot. No real order endpoints or keys.
+
+- [Historical two-week comparison](data/v4/benchmark.md)
+- [Forward-test leaderboard](data/v4/dashboard.md)
+- [Machine-readable forward metrics](data/v4/summary.json)
+- Reproduce: `python -m v4.history --out history.json`, then `python -m v4.benchmark --history history.json`.
+- Tests: `python -m unittest -q`.
+- The existing V3.2 account and its validation gate are unchanged. All V4 strategies are experiments, even those rejected by historical validation; they cannot place real orders.
+- The existing five-minute best-effort scheduled workflow runs both engines on the same snapshot and persists V4 separately. It retains the existing trial expiry. Missing observations can cause stop overshoot; no fictitious gap fills. Live rank is not evidence of future profit. Historical equity is hypothetical, based on sampled quotes and current exchange constraints, not a clean unseen holdout.

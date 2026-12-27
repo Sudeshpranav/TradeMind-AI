@@ -1,0 +1,206 @@
+{
+  "start": "2026-12-13T11:45:00+05:30",
+  "split": "2026-12-20T11:45:00+05:30",
+  "end": "2026-12-27T11:45:00+05:30",
+  "history_sha256": "f10e29e3c77e8a2a0ac198ab5c28df5d8425bbdd270342e7018ae2aa954d6fc1",
+  "capital_per_bot_inr": 550,
+  "observations_per_fold": [
+    2016,
+    2016
+  ],
+  "source": "Binance public closed spot candles, current exchange filters used as historical proxy",
+  "method": "Same sampled-quote engine for historical and live checks. Previous closed-bar indicators; next bar open proxy with 0.05% full spread, configured fees and slippage, current filters, no historical depth. No intra-candle fills; missed stops may overshoot. Two independently funded seven-day folds. Some historical periods overlap V3.2 tests; not a clean unseen holdout.",
+  "results": {
+    "EMA trend": {
+      "first": {
+        "equity_inr": 522.6243,
+        "net_inr": -27.3757,
+        "realized_inr": -27.3757,
+        "fees_inr": 7.9341,
+        "closed": 8,
+        "win_pct": 12.5,
+        "drawdown_inr": 27.3757,
+        "profit_factor": 0.0233,
+        "open": 0,
+        "halt": true,
+        "symbols": []
+      },
+      "recent": {
+        "equity_inr": 523.4441,
+        "net_inr": -26.5559,
+        "realized_inr": -26.5559,
+        "fees_inr": 24.4329,
+        "closed": 23,
+        "win_pct": 26.09,
+        "drawdown_inr": 26.7117,
+        "profit_factor": 0.4244,
+        "open": 0,
+        "halt": true,
+        "symbols": []
+      },
+      "qualified": false
+    },
+    "Volume breakout": {
+      "first": {
+        "equity_inr": 519.1216,
+        "net_inr": -30.8784,
+        "realized_inr": -30.8784,
+        "fees_inr": 9.589,
+        "closed": 9,
+        "win_pct": 11.11,
+        "drawdown_inr": 30.8784,
+        "profit_factor": 0.0141,
+        "open": 0,
+        "halt": true,
+        "symbols": []
+      },
+      "recent": {
+        "equity_inr": 526.9799,
+        "net_inr": -23.0201,
+        "realized_inr": -23.0201,
+        "fees_inr": 16.0981,
+        "closed": 15,
+        "win_pct": 33.33,
+        "drawdown_inr": 27.2719,
+        "profit_factor": 0.4844,
+        "open": 0,
+        "halt": true,
+        "symbols": []
+      },
+      "qualified": false
+    },
+    "Trend pullback": {
+      "first": {
+        "equity_inr": 523.9025,
+        "net_inr": -26.0975,
+        "realized_inr": -26.0975,
+        "fees_inr": 7.626,
+        "closed": 8,
+        "win_pct": 0.0,
+        "drawdown_inr": 27.0364,
+        "profit_factor": 0.0,
+        "open": 0,
+        "halt": true,
+        "symbols": []
+      },
+      "recent": {
+        "equity_inr": 531.7785,
+        "net_inr": -18.2215,
+        "realized_inr": -18.2215,
+        "fees_inr": 14.3646,
+        "closed": 14,
+        "win_pct": 28.57,
+        "drawdown_inr": 25.9829,
+        "profit_factor": 0.4408,
+        "open": 0,
+        "halt": true,
+        "symbols": []
+      },
+      "qualified": false
+    },
+    "RSI recovery": {
+      "first": {
+        "equity_inr": 519.2875,
+        "net_inr": -30.7125,
+        "realized_inr": -30.7125,
+        "fees_inr": 9.0293,
+        "closed": 9,
+        "win_pct": 22.22,
+        "drawdown_inr": 30.7125,
+        "profit_factor": 0.0036,
+        "open": 0,
+        "halt": true,
+        "symbols": []
+      },
+      "recent": {
+        "equity_inr": 527.4308,
+        "net_inr": -22.5692,
+        "realized_inr": -22.5692,
+        "fees_inr": 9.6363,
+        "closed": 9,
+        "win_pct": 22.22,
+        "drawdown_inr": 25.2271,
+        "profit_factor": 0.2215,
+        "open": 0,
+        "halt": true,
+        "symbols": []
+      },
+      "qualified": false
+    },
+    "Adaptive spot grid": {
+      "first": {
+        "equity_inr": 526.4054,
+        "net_inr": -23.5946,
+        "realized_inr": -23.5946,
+        "fees_inr": 4.7007,
+        "closed": 15,
+        "win_pct": 33.33,
+        "drawdown_inr": 25.2757,
+        "profit_factor": 0.204,
+        "open": 0,
+        "halt": true,
+        "symbols": []
+      },
+      "recent": {
+        "equity_inr": 537.5016,
+        "net_inr": -12.4984,
+        "realized_inr": -12.3491,
+        "fees_inr": 7.1876,
+        "closed": 22,
+        "win_pct": 54.55,
+        "drawdown_inr": 16.2063,
+        "profit_factor": 0.5084,
+        "open": 1,
+        "halt": false,
+        "symbols": [
+          "DOGEUSDT"
+        ]
+      },
+      "qualified": false
+    },
+    "Range mean reversion": {
+      "first": {
+        "equity_inr": 527.6117,
+        "net_inr": -22.3883,
+        "realized_inr": -22.3883,
+        "fees_inr": 9.2387,
+        "closed": 9,
+        "win_pct": 11.11,
+        "drawdown_inr": 30.0993,
+        "profit_factor": 0.2545,
+        "open": 0,
+        "halt": true,
+        "symbols": []
+      },
+      "recent": {
+        "equity_inr": 526.1351,
+        "net_inr": -23.8649,
+        "realized_inr": -23.8649,
+        "fees_inr": 11.659,
+        "closed": 11,
+        "win_pct": 18.18,
+        "drawdown_inr": 25.1857,
+        "profit_factor": 0.2024,
+        "open": 0,
+        "halt": true,
+        "symbols": []
+      },
+      "qualified": false
+    },
+    "Cash benchmark": {
+      "first": {
+        "net_inr": 0,
+        "closed": 0,
+        "drawdown_inr": 0,
+        "equity_inr": 550
+      },
+      "recent": {
+        "net_inr": 0,
+        "closed": 0,
+        "drawdown_inr": 0,
+        "equity_inr": 550
+      },
+      "qualified": false
+    }
+  }
+}

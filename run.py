@@ -56,7 +56,7 @@ def dashboard(c,s,diagnostics):
     lines=["# TradeMind AI V3.2 — Paper performance","","> Virtual money only. Fees/slippage modeled, INR conversion fixed. No real orders. Delays can miss both stops and targets.","",
            f"Last observation (IST): **{m['last_observation'] or 'Awaiting first observation'}**","",
            "| Metric | Value |","|---|---:|"]+[f"| {k.replace('_',' ').title()} | {fmt(v)} |" for k,v in m.items()]
-    lines+=["","![Equity chart](equity.svg)","","[Historical validation report](validation.json) · New entries require validated strategies and timely observations.","","## Latest market scan","","| Pair | Status | Strategies | RSI | RVOL | Min USDT | Capital / risk check |","|---|---|---|---:|---:|---:|---|"]
+    lines+=["","![Equity chart](equity.svg)","","[V4 bot comparison](v4/dashboard.md) · [Historical validation report](validation.json) · New entries require validated strategies and timely observations.","","## Latest market scan","","| Pair | Status | Strategies | RSI | RVOL | Min USDT | Capital / risk check |","|---|---|---|---:|---:|---:|---|"]
     for d in diagnostics:
         lines.append("| "+" | ".join(map(cell,[d["symbol"],d["status"],", ".join(d["matches"]) or "—",fmt(d.get("rsi")),fmt(d.get("rvol")),fmt(d.get("min_notional")),d.get("funding_check","—")]))+" |")
     lines+=["","## Recent virtual trades","","| Pair | Exit | Strategy | Net INR |","|---|---|---|---:|"]
@@ -104,6 +104,9 @@ def main():
     if t<=s["last_poll"]: raise ValueError("Duplicate or backwards market clock")
     s,diagnostics=process(c,s,t,data,errors,policy=load_policy(c))
     save(s); dashboard(c,s,diagnostics)
+    from v4.arena import observe
+    arena=observe(c,t,data,errors,DATA/"v4")
+    print("V4 paper arena:",json.dumps(arena))
     print(json.dumps(metrics(c,s),indent=2))
     return 0
 
