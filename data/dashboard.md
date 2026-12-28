@@ -2,7 +2,7 @@
 
 > Virtual money only. Fees/slippage modeled, INR conversion fixed. No real orders. Delays can miss both stops and targets.
 
-Last observation (IST): **2026-12-28T07:54:35+05:30**
+Last observation (IST): **2026-12-28T15:38:32+05:30**
 
 | Metric | Value |
 |---|---:|
@@ -15,13 +15,13 @@ Last observation (IST): **2026-12-28T07:54:35+05:30**
 | Closed | 2 |
 | Win Pct | 0.00 |
 | Max Drawdown Inr | 5.22 |
-| Gaps | 11 |
+| Gaps | 12 |
 | Engine Version | 3.2 |
 | Recovery Streak | 0 |
 | Validated Strategies | [] |
 | Position | — |
 | Halt | False |
-| Last Observation | 2026-12-28T07:54:35+05:30 |
+| Last Observation | 2026-12-28T15:38:32+05:30 |
 | Stale Mark | False |
 
 ![Equity chart](equity.svg)
@@ -32,16 +32,16 @@ Last observation (IST): **2026-12-28T07:54:35+05:30**
 
 | Pair | Status | Strategies | RSI | RVOL | Min USDT | Capital / risk check |
 |---|---|---|---:|---:|---:|---|
-| BTCUSDT | Candle already seen or stale | — | 29.51 | 1.37 | 5.00 | Eligible |
-| ETHUSDT | Candle already seen or stale | — | 34.91 | 0.44 | 5.00 | Eligible |
-| BNBUSDT | Candle already seen or stale | — | 35.76 | 0.46 | 5.00 | Eligible |
-| SOLUSDT | Candle already seen or stale | — | 40.39 | 0.77 | 5.00 | Eligible |
-| XRPUSDT | Candle already seen or stale | — | 36.79 | 0.51 | 5.00 | Eligible |
-| DOGEUSDT | Candle already seen or stale | — | 38.67 | 0.28 | 1.00 | Eligible |
-| ADAUSDT | Candle already seen or stale | — | 48.42 | 0.39 | 5.00 | Eligible |
-| TRXUSDT | Candle already seen or stale | — | 45.02 | 0.13 | 5.00 | Eligible |
-| LINKUSDT | Candle already seen or stale | — | 42.88 | 0.73 | 5.00 | Eligible |
-| LTCUSDT | Candle already seen or stale | — | 46.92 | 0.54 | 5.00 | Eligible |
+| BTCUSDT | Candle already seen or stale | — | 54.76 | 0.39 | 5.00 | Eligible |
+| ETHUSDT | Candle already seen or stale | — | 49.99 | 0.40 | 5.00 | Eligible |
+| BNBUSDT | Candle already seen or stale | — | 49.43 | 0.87 | 5.00 | Eligible |
+| SOLUSDT | Candle already seen or stale | — | 52.31 | 0.47 | 5.00 | Eligible |
+| XRPUSDT | Candle already seen or stale | — | 49.77 | 0.44 | 5.00 | Eligible |
+| DOGEUSDT | Candle already seen or stale | — | 48.12 | 0.77 | 1.00 | Eligible |
+| ADAUSDT | Candle already seen or stale | Trend pullback | 57.57 | 1.01 | 5.00 | Eligible |
+| TRXUSDT | Candle already seen or stale | — | 48.16 | 0.67 | 5.00 | Eligible |
+| LINKUSDT | Candle already seen or stale | — | 43.78 | 0.48 | 5.00 | Eligible |
+| LTCUSDT | Candle already seen or stale | — | 51.33 | 0.40 | 5.00 | Eligible |
 
 ## Recent virtual trades
 
