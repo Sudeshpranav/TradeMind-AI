@@ -89,3 +89,4 @@ time,symbol,action,detail
 2026-12-29T16:51:36+05:30,TRXUSDT,SCAN,No technical signal | 
 2026-12-29T16:51:36+05:30,LINKUSDT,SCAN,No technical signal | 
 2026-12-29T16:51:36+05:30,LTCUSDT,SCAN,No technical signal | 
+2026-12-30T00:28:36+05:30,,GAP,Scheduled observation missed; no historical executions invented
