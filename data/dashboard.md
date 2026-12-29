@@ -2,7 +2,7 @@
 
 > Virtual money only. Fees/slippage modeled, INR conversion fixed. No real orders. Delays can miss both stops and targets.
 
-Last observation (IST): **2026-12-29T02:19:31+05:30**
+Last observation (IST): **2026-12-29T08:47:41+05:30**
 
 | Metric | Value |
 |---|---:|
@@ -15,13 +15,13 @@ Last observation (IST): **2026-12-29T02:19:31+05:30**
 | Closed | 2 |
 | Win Pct | 0.00 |
 | Max Drawdown Inr | 5.22 |
-| Gaps | 13 |
+| Gaps | 14 |
 | Engine Version | 3.2 |
 | Recovery Streak | 0 |
 | Validated Strategies | [] |
 | Position | — |
 | Halt | False |
-| Last Observation | 2026-12-29T02:19:31+05:30 |
+| Last Observation | 2026-12-29T08:47:41+05:30 |
 | Stale Mark | False |
 
 ![Equity chart](equity.svg)
@@ -32,16 +32,16 @@ Last observation (IST): **2026-12-29T02:19:31+05:30**
 
 | Pair | Status | Strategies | RSI | RVOL | Min USDT | Capital / risk check |
 |---|---|---|---:|---:|---:|---|
-| BTCUSDT | Candle already seen or stale | — | 52.49 | 0.30 | 5.00 | Eligible |
-| ETHUSDT | Candle already seen or stale | — | 58.80 | 0.33 | 5.00 | Eligible |
-| BNBUSDT | Candle already seen or stale | — | 51.51 | 0.44 | 5.00 | Eligible |
-| SOLUSDT | Candle already seen or stale | — | 49.01 | 0.62 | 5.00 | Eligible |
-| XRPUSDT | Candle already seen or stale | — | 51.58 | 0.48 | 5.00 | Eligible |
-| DOGEUSDT | Candle already seen or stale | — | 45.38 | 0.59 | 1.00 | Eligible |
-| ADAUSDT | Candle already seen or stale | — | 45.39 | 1.65 | 5.00 | Eligible |
-| TRXUSDT | Candle already seen or stale | — | 58.36 | 0.15 | 5.00 | Eligible |
-| LINKUSDT | Candle already seen or stale | — | 48.82 | 0.29 | 5.00 | Eligible |
-| LTCUSDT | Candle already seen or stale | — | 48.20 | 0.94 | 5.00 | Eligible |
+| BTCUSDT | No technical signal | — | 49.00 | 1.12 | 5.00 | Eligible |
+| ETHUSDT | Validation gate: no qualified strategy | Trend pullback | 59.01 | 1.07 | 5.00 | Eligible |
+| BNBUSDT | No technical signal | — | 56.64 | 0.79 | 5.00 | Eligible |
+| SOLUSDT | No technical signal | — | 56.18 | 0.33 | 5.00 | Eligible |
+| XRPUSDT | No technical signal | — | 52.73 | 0.78 | 5.00 | Eligible |
+| DOGEUSDT | No technical signal | — | 60.96 | 0.43 | 1.00 | Eligible |
+| ADAUSDT | No technical signal | — | 69.43 | 0.54 | 5.00 | Eligible |
+| TRXUSDT | No technical signal | — | 53.27 | 0.47 | 5.00 | Eligible |
+| LINKUSDT | No technical signal | — | 66.95 | 1.17 | 5.00 | Eligible |
+| LTCUSDT | Validation gate: no qualified strategy | EMA trend | 58.19 | 3.20 | 5.00 | Eligible |
 
 ## Recent virtual trades
 
