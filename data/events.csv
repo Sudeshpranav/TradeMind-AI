@@ -137,3 +137,14 @@ time,symbol,action,detail
 2026-12-31T22:17:41+05:30,TRXUSDT,SCAN,No technical signal | 
 2026-12-31T22:17:41+05:30,LINKUSDT,SCAN,No technical signal | 
 2026-12-31T22:17:41+05:30,LTCUSDT,SCAN,No technical signal | 
+2027-01-01T03:50:32+05:30,,GAP,Scheduled observation missed; no historical executions invented
+2027-01-01T03:50:32+05:30,BTCUSDT,SCAN,No technical signal | 
+2027-01-01T03:50:32+05:30,ETHUSDT,SCAN,No technical signal | 
+2027-01-01T03:50:32+05:30,BNBUSDT,SCAN,No technical signal | 
+2027-01-01T03:50:32+05:30,SOLUSDT,SCAN,No technical signal | 
+2027-01-01T03:50:32+05:30,XRPUSDT,SCAN,No technical signal | 
+2027-01-01T03:50:32+05:30,DOGEUSDT,SCAN,No technical signal | 
+2027-01-01T03:50:32+05:30,ADAUSDT,SCAN,"Validation gate: no qualified strategy | EMA trend, Volume breakout"
+2027-01-01T03:50:32+05:30,TRXUSDT,SCAN,No technical signal | 
+2027-01-01T03:50:32+05:30,LINKUSDT,SCAN,"Validation gate: no qualified strategy | EMA trend, Volume breakout"
+2027-01-01T03:50:32+05:30,LTCUSDT,SCAN,No technical signal | 

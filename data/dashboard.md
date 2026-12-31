@@ -2,7 +2,7 @@
 
 > Virtual money only. Fees/slippage modeled, INR conversion fixed. No real orders. Delays can miss both stops and targets.
 
-Last observation (IST): **2026-12-31T22:17:41+05:30**
+Last observation (IST): **2027-01-01T03:50:32+05:30**
 
 | Metric | Value |
 |---|---:|
@@ -15,13 +15,13 @@ Last observation (IST): **2026-12-31T22:17:41+05:30**
 | Closed | 2 |
 | Win Pct | 0.00 |
 | Max Drawdown Inr | 5.22 |
-| Gaps | 23 |
+| Gaps | 24 |
 | Engine Version | 3.2 |
 | Recovery Streak | 0 |
 | Validated Strategies | [] |
 | Position | — |
 | Halt | False |
-| Last Observation | 2026-12-31T22:17:41+05:30 |
+| Last Observation | 2027-01-01T03:50:32+05:30 |
 | Stale Mark | False |
 
 ![Equity chart](equity.svg)
@@ -32,16 +32,16 @@ Last observation (IST): **2026-12-31T22:17:41+05:30**
 
 | Pair | Status | Strategies | RSI | RVOL | Min USDT | Capital / risk check |
 |---|---|---|---:|---:|---:|---|
-| BTCUSDT | No technical signal | — | 24.29 | 0.57 | 5.00 | Eligible |
-| ETHUSDT | No technical signal | — | 20.12 | 0.77 | 5.00 | Eligible |
-| BNBUSDT | No technical signal | — | 19.77 | 0.67 | 5.00 | Eligible |
-| SOLUSDT | No technical signal | — | 19.71 | 0.49 | 5.00 | Eligible |
-| XRPUSDT | No technical signal | — | 16.65 | 0.59 | 5.00 | Eligible |
-| DOGEUSDT | No technical signal | — | 19.09 | 0.37 | 1.00 | Eligible |
-| ADAUSDT | No technical signal | — | 27.96 | 0.66 | 5.00 | Eligible |
-| TRXUSDT | No technical signal | — | 42.47 | 0.70 | 5.00 | Eligible |
-| LINKUSDT | No technical signal | — | 22.40 | 0.88 | 5.00 | Eligible |
-| LTCUSDT | No technical signal | — | 20.59 | 0.70 | 5.00 | Eligible |
+| BTCUSDT | No technical signal | — | 73.01 | 0.50 | 5.00 | Eligible |
+| ETHUSDT | No technical signal | — | 78.29 | 1.44 | 5.00 | Eligible |
+| BNBUSDT | No technical signal | — | 72.50 | 0.59 | 5.00 | Eligible |
+| SOLUSDT | No technical signal | — | 76.90 | 1.13 | 5.00 | Eligible |
+| XRPUSDT | No technical signal | — | 66.73 | 0.88 | 5.00 | Eligible |
+| DOGEUSDT | No technical signal | — | 72.33 | 0.97 | 1.00 | Eligible |
+| ADAUSDT | Validation gate: no qualified strategy | EMA trend, Volume breakout | 67.41 | 2.25 | 5.00 | Eligible |
+| TRXUSDT | No technical signal | — | 43.71 | 0.61 | 5.00 | Eligible |
+| LINKUSDT | Validation gate: no qualified strategy | EMA trend, Volume breakout | 68.64 | 1.79 | 5.00 | Eligible |
+| LTCUSDT | No technical signal | — | 67.09 | 0.39 | 5.00 | Eligible |
 
 ## Recent virtual trades
 
