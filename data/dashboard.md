@@ -2,7 +2,7 @@
 
 > Virtual money only. Fees/slippage modeled, INR conversion fixed. No real orders. Delays can miss both stops and targets.
 
-Last observation (IST): **2026-12-31T02:42:19+05:30**
+Last observation (IST): **2026-12-31T07:14:27+05:30**
 
 | Metric | Value |
 |---|---:|
@@ -15,13 +15,13 @@ Last observation (IST): **2026-12-31T02:42:19+05:30**
 | Closed | 2 |
 | Win Pct | 0.00 |
 | Max Drawdown Inr | 5.22 |
-| Gaps | 20 |
+| Gaps | 21 |
 | Engine Version | 3.2 |
 | Recovery Streak | 0 |
 | Validated Strategies | [] |
 | Position | — |
 | Halt | False |
-| Last Observation | 2026-12-31T02:42:19+05:30 |
+| Last Observation | 2026-12-31T07:14:27+05:30 |
 | Stale Mark | False |
 
 ![Equity chart](equity.svg)
@@ -32,16 +32,16 @@ Last observation (IST): **2026-12-31T02:42:19+05:30**
 
 | Pair | Status | Strategies | RSI | RVOL | Min USDT | Capital / risk check |
 |---|---|---|---:|---:|---:|---|
-| BTCUSDT | No technical signal | — | 39.43 | 0.52 | 5.00 | Eligible |
-| ETHUSDT | No technical signal | — | 43.71 | 1.12 | 5.00 | Eligible |
-| BNBUSDT | No technical signal | — | 44.39 | 0.50 | 5.00 | Eligible |
-| SOLUSDT | No technical signal | — | 49.58 | 1.21 | 5.00 | Eligible |
-| XRPUSDT | No technical signal | — | 39.94 | 0.92 | 5.00 | Eligible |
-| DOGEUSDT | No technical signal | — | 38.36 | 0.63 | 1.00 | Eligible |
-| ADAUSDT | No technical signal | — | 42.93 | 0.44 | 5.00 | Eligible |
-| TRXUSDT | No technical signal | — | 53.83 | 0.03 | 5.00 | Eligible |
-| LINKUSDT | No technical signal | — | 45.48 | 0.85 | 5.00 | Eligible |
-| LTCUSDT | No technical signal | — | 43.73 | 0.70 | 5.00 | Eligible |
+| BTCUSDT | Candle already seen or stale | — | 57.08 | 0.49 | 5.00 | Eligible |
+| ETHUSDT | Candle already seen or stale | — | 62.75 | 0.70 | 5.00 | Eligible |
+| BNBUSDT | Candle already seen or stale | — | 57.55 | 0.63 | 5.00 | Eligible |
+| SOLUSDT | Candle already seen or stale | — | 53.89 | 1.22 | 5.00 | Eligible |
+| XRPUSDT | Candle already seen or stale | — | 57.91 | 0.59 | 5.00 | Eligible |
+| DOGEUSDT | Candle already seen or stale | — | 56.97 | 1.06 | 1.00 | Eligible |
+| ADAUSDT | Candle already seen or stale | — | 63.07 | 0.68 | 5.00 | Capital/risk/lot minimum: need ~INR 455.69 |
+| TRXUSDT | Candle already seen or stale | — | 51.75 | 1.38 | 5.00 | Eligible |
+| LINKUSDT | Candle already seen or stale | — | 61.97 | 0.87 | 5.00 | Eligible |
+| LTCUSDT | Candle already seen or stale | — | 66.28 | 0.44 | 5.00 | Eligible |
 
 ## Recent virtual trades
 
