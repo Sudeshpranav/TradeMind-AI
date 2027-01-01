@@ -2,7 +2,7 @@
 
 Six independent virtual portfolios; INR 550 each. No actual funds or orders. Live observations are best-effort; grid uses observed quote thresholds, not resting exchange orders.
 
-Last observation: 2027-01-01T03:50:32+05:30 · Observations 19 · Gaps 18
+Last observation: 2027-01-01T08:27:33+05:30 · Observations 20 · Gaps 19
 
 | Bot | Marked net INR | Realized INR | Closed | Open | Drawdown INR |
 |---|---:|---:|---:|---:|---:|
