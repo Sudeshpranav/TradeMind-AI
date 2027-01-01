@@ -159,3 +159,4 @@ time,symbol,action,detail
 2027-01-01T08:27:33+05:30,TRXUSDT,SCAN,No technical signal | 
 2027-01-01T08:27:33+05:30,LINKUSDT,SCAN,No technical signal | 
 2027-01-01T08:27:33+05:30,LTCUSDT,SCAN,No technical signal | 
+2027-01-01T16:23:29+05:30,,GAP,Scheduled observation missed; no historical executions invented
